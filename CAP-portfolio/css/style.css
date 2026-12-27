@@ -1,0 +1,329 @@
+﻿/* ============================================================
+   Nguyen Hoai Nam - Web Design Portfolio
+   Mobile-first stylesheet with three viewport layouts:
+   mobile (default), tablet (min-width: 772px) and
+   large screen (min-width: 992px).
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #12263a;
+  background-color: #f4f7fb;
+}
+
+/* Skip link: hidden until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: #f2b134;
+  color: #12263a;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Header and navigation (mobile: stacked) ---------- */
+.site-header {
+  padding: 1rem 1.25rem 1.5rem;
+  background-color: #0b3d66;
+  color: #ffffff;
+  text-align: center;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style-type: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: #14496f;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  background-color: #f2b134;
+  color: #12263a;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Main content ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0b3d66;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  color: #0b3d66;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: #0b5da8;
+}
+
+a:focus-visible {
+  outline: 3px solid #12263a;
+  outline-offset: 2px;
+}
+
+/* ---------- Project cards (mobile: one column) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 2px solid #cdd9e6;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(11, 61, 102, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 22px rgba(11, 61, 102, 0.18);
+}
+
+/* ---------- Interactive gallery ---------- */
+#gallery-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 260px;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 3px solid #0b3d66;
+  border-radius: 12px;
+  background-color: #dce7f2;
+  background-size: cover;
+  background-position: center;
+  color: #12263a;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.thumbs img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border: 3px solid #0b3d66;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.thumbs img:hover,
+.thumbs img:focus {
+  border-color: #f2b134;
+}
+
+/* ---------- Carousel ---------- */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.carousel-slide {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border: 3px solid #0b3d66;
+  border-radius: 12px;
+}
+
+.carousel-slide figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: #2b4257;
+}
+
+.carousel-btn {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid #0b3d66;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #0b3d66;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus {
+  background-color: #0b3d66;
+  color: #ffffff;
+}
+
+.carousel-status {
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ---------- Footer (sticky at the bottom of the page) ---------- */
+.site-footer {
+  padding: 1.25rem;
+  background-color: #0b3d66;
+  color: #ffffff;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: #f2b134;
+}
+
+/* ============================================================
+   Tablet view: 772px and up
+   ============================================================ */
+@media screen and (min-width: 772px) {
+  .nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #gallery-preview {
+    height: 340px;
+  }
+
+  .thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .carousel {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .carousel-slide {
+    max-width: 620px;
+  }
+}
+
+/* ============================================================
+   Large screen view: 992px and up
+   ============================================================ */
+@media screen and (min-width: 992px) {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 1.5rem 2.5rem;
+  }
+
+  .nav-list {
+    margin: 0;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .thumbs {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  #gallery-preview {
+    height: 400px;
+  }
+}
+
+/* Reduced motion: turn off smooth scrolling and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

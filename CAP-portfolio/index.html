@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyen Hoai Nam - Web Design Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
+
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#carousel">Carousel</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <h1>Nguyen Hoai Nam</h1>
+    <p class="tagline">Web design portfolio - HTML5, CSS3, JavaScript and responsive design</p>
+  </header>
+
+  <main id="main">
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <p>I am a student learning front-end web development. This portfolio collects the projects I have built for
+        the Web Design for Everybody specialization: accessible HTML5 pages, CSS layouts, JavaScript interactivity
+        and responsive design.</p>
+      <p>Every page here is my own work, validated with the W3C validator and the WAVE accessibility tool, and it
+        reacts to the browser width and to the visitor's reduced-motion and colour-scheme preferences.</p>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Accessible photo gallery</h3>
+          <p>A JavaScript photo gallery with the upDate and undo functions, plus a tabindex loop that makes every
+            thumbnail keyboard accessible.</p>
+          <p><a href="../JS-week4-accessible-gallery/">Open the accessible photo gallery</a></p>
+        </article>
+        <article class="card">
+          <h3>Springtime in Michigan</h3>
+          <p>A three page photo journal built with CSS grid, flexbox, the box model, hover transitions and a
+            skip-to-content link.</p>
+          <p><a href="../CSS-week4-final/">Open the Springtime in Michigan site</a></p>
+        </article>
+        <article class="card">
+          <h3>Responsive stylesheet homework</h3>
+          <p>A mobile-first page that changes from one to two to three columns with media queries at 772px and
+            998px.</p>
+          <p><a href="../RD-week2-responsive/">Open the responsive stylesheet demo</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Interactive photo gallery</h2>
+      <p>Hover over a thumbnail below, or tab to it with the keyboard, to preview it in the frame above the
+        thumbnails.</p>
+      <div id="gallery-preview" aria-live="polite">Hover over an image below to display here.</div>
+      <div class="thumbs">
+        <img src="images/bacon_in_the_woods.jpg"
+          alt="Brown labradoodle sitting near a stream in a wooded setting"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+        <img src="images/tulips.jpg" alt="Bright red tulips in front of a garden light"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+        <img src="images/pink_blossoms.jpg" alt="Small pink blossoms on an otherwise green leaved tree"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+        <img src="images/red_maple.jpg" alt="A small Japanese maple tree in front of a purple door"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+        <img src="images/white_buds_on_tree.jpg"
+          alt="Artsy shot of white blooms on a green tree with a dark background"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+        <img src="images/hanging_plants.jpg" alt="Red and green plants in a decorative hanging basket"
+          onmouseover="upDate(this)" onmouseout="undo()" onfocus="upDate(this)" onblur="undo()">
+      </div>
+    </section>
+
+    <section id="carousel" class="section">
+      <h2>Featured photo carousel</h2>
+      <p>Use the Previous and Next buttons to step through the photos. The carousel does not start automatically.</p>
+      <div class="carousel" role="group" aria-label="Featured photo carousel">
+        <button type="button" class="carousel-btn" id="prev-btn" aria-label="Previous photo">Previous</button>
+        <figure class="carousel-slide">
+          <img id="carousel-img" src="images/lake_view.jpg"
+            alt="A glimpse of a child running along a lake obscured by branches">
+          <figcaption id="carousel-caption">A glimpse of a child running along the lake</figcaption>
+        </figure>
+        <button type="button" class="carousel-btn" id="next-btn" aria-label="Next photo">Next</button>
+      </div>
+      <p class="carousel-status" id="carousel-status" aria-live="polite">Photo 1 of 4</p>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <p>Nguyen Hoai Nam - Web Design for Everybody Capstone Portfolio</p>
+    <p>Email: <a href="mailto:nam@example.com">nam@example.com</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
