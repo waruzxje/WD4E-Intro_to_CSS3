@@ -1,0 +1,208 @@
+﻿/* ============================================================
+   Springtime in Michigan - shared stylesheet
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #12263A;
+  background-color: #F5F8FB;
+}
+
+/* --- Skip link: hidden until it receives keyboard focus --- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: #F2B134;
+  color: #12263A;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* --- Header and navigation --- */
+.site-header {
+  padding: 0.75rem 1.5rem 1.5rem;
+  background-color: #0B3D66;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style-type: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: #14496F;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+  background-color: #F2B134;
+  color: #12263A;
+}
+
+.nav-list a[aria-current="page"] {
+  background-color: #F2B134;
+  color: #12263A;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 0.75rem;
+  width: 120px;
+  height: auto;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+
+/* --- Page content --- */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.lede {
+  font-size: 1.125rem;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0B3D66;
+}
+
+/* --- Images: every photo is styled with the box model --- */
+img {
+  max-width: 100%;
+  height: auto;
+  border: 4px solid #0B3D66;
+  padding: 6px;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: #2B4257;
+}
+
+/* --- Grid layout: two columns of photos --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.grid img {
+  display: block;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 24px rgba(11, 61, 102, 0.35);
+}
+
+/* --- nth-child: alternate the border colour in the grid --- */
+.grid figure:nth-child(odd) img {
+  border-color: #F2B134;
+}
+
+/* --- Flex layout: a gallery of park photos --- */
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.flex img {
+  flex: 0 1 300px;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flex img:hover {
+  transform: scale(1.05) rotate(-1.5deg);
+  box-shadow: 0 12px 24px rgba(11, 61, 102, 0.35);
+}
+
+/* --- nth-child: every third park photo gets a different corner --- */
+.flex img:nth-child(3n) {
+  border-radius: 30px 6px 30px 6px;
+}
+
+/* --- Links --- */
+main a {
+  color: #0B5DA8;
+  text-underline-offset: 2px;
+}
+
+main a:hover {
+  color: #083f6f;
+}
+
+a:focus,
+a:focus-visible {
+  outline: 3px solid #12263A;
+  outline-offset: 2px;
+}
+
+/* --- Footer --- */
+.site-footer {
+  padding: 1.5rem;
+  background-color: #0B3D66;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: #F2B134;
+  text-underline-offset: 2px;
+}
