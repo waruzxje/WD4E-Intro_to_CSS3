@@ -1,0 +1,127 @@
+﻿/* ============================================================
+   Final Project: Photo Gallery
+   Mobile-first styles, then four media queries:
+   1. tablet view    - min-width: 772px
+   2. large screen   - min-width: 992px
+   3. reduced motion
+   4. dark colour scheme
+   ============================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 1rem;
+    background-color: #dedede;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+a {
+    color: #000;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+figcaption {
+    padding-top: 8px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Mobile view (the default): one column grid with a 10px gap. */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    margin: 0;
+    padding: 10px;
+    border: 2px solid #ffffff;
+    border-radius: 15px;
+    background-color: #d7e3f0;
+    color: #102233;
+}
+
+/* ------------------------------------------------------------
+   Tablet view: 772px and up
+   Two columns, circular figures, and the last figure takes
+   up both columns.
+   ------------------------------------------------------------ */
+@media screen and (min-width: 772px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+    }
+
+    .grid figure:last-child {
+        grid-column: 1 / span 2;
+    }
+}
+
+/* ------------------------------------------------------------
+   Large screen view: 992px and up
+   Every third figure takes up both columns and the figures
+   are back to square corners.
+   ------------------------------------------------------------ */
+@media screen and (min-width: 992px) {
+    figure {
+        border-radius: 0;
+    }
+
+    .grid figure:nth-child(3n) {
+        grid-column: 1 / span 2;
+    }
+}
+
+/* ------------------------------------------------------------
+   Prefers reduced motion: remove the smooth scrolling.
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ------------------------------------------------------------
+   Dark colour scheme: dark figures, light text, black borders.
+   ------------------------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #f5f5f5;
+    }
+
+    a {
+        color: #f5f5f5;
+    }
+
+    figure {
+        background-color: #1e293b;
+        color: #fde68a;
+        border-color: #000000;
+    }
+}
