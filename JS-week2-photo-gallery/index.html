@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Photo Gallery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Interactive Photo Gallery</h1>
+    <p>Hover your mouse over a thumbnail to preview it above.</p>
+  </header>
+
+  <main>
+    <div id="image">Hover over an image below to display here.</div>
+
+    <div class="gallery">
+      <img src="images/bacon_in_the_woods.jpg"
+        alt="Brown labradoodle sitting near a stream in a wooded setting"
+        onmouseover="upDate(this)" onmouseout="undo()">
+      <img src="images/tulips.jpg" alt="Bright red tulips in front of a garden light"
+        onmouseover="upDate(this)" onmouseout="undo()">
+      <img src="images/lake_view.jpg"
+        alt="A glimpse of a child running along a lake obscured by branches"
+        onmouseover="upDate(this)" onmouseout="undo()">
+      <img src="images/mist_over_huron_river.jpg" alt="The mist rising over a river in the morning"
+        onmouseover="upDate(this)" onmouseout="undo()">
+      <img src="images/pink_blossoms.jpg" alt="Small pink blossoms on an otherwise green leaved tree"
+        onmouseover="upDate(this)" onmouseout="undo()">
+    </div>
+  </main>
+
+  <footer>
+    <p>Photo gallery homework for the Web Design for Everybody Specialization.</p>
+  </footer>
+
+  <script src="js/gallery.js"></script>
+</body>
+
+</html>
